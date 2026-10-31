@@ -182,12 +182,12 @@ document.addEventListener('DOMContentLoaded', function() {
       wrap: true
     });
 
-   /*  // ↓↓↓ ADD THESE TWO BLOCKS HERE ↓↓↓
+     // ↓↓↓ ADD THESE TWO BLOCKS HERE ↓↓↓
     $('#Papers-Theses-Carousel').carousel({
-      interval: 6000,
+      interval: 7000,
       pause: 'hover',
       wrap: true
-    }); */
+    }); 
 
     $('#Papers-Articles-Carousel').carousel({
       interval: 5000,
