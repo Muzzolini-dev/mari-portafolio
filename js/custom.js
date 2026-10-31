@@ -245,25 +245,23 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Hacer que las tarjetas de artículos tengan la misma altura en cada fila
     function equalizeCardHeights() {
-      // Resetear alturas
-      $('.carousel-item').each(function() {
-        var maxHeight = 0;
-        var cards = $(this).find('.box');
-        
-        // Resetear altura
-        cards.css('height', 'auto');
-        
-        // Encontrar altura máxima
-        cards.each(function() {
-          if ($(this).height() > maxHeight) {
-            maxHeight = $(this).height();
-          }
-        });
-        
-        // Aplicar altura máxima
-        cards.height(maxHeight);
-      });
-    }
+  $('.carousel-item').each(function () {
+    var cards = $(this).find('.box');
+    var maxHeight = 0;
+
+    // reset the previous value so we measure the real content
+    cards.each(function () { this.style.removeProperty('min-height'); });
+
+    cards.each(function () {
+      var h = $(this).outerHeight();
+      if (h > maxHeight) maxHeight = h;
+    });
+
+    cards.each(function () {
+      this.style.setProperty('min-height', maxHeight + 'px', 'important');
+    });
+  });
+}
     
     // Ejecutar al cargar y redimensionar
     equalizeCardHeights();
